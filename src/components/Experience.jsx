@@ -23,7 +23,7 @@ const JOBS = [
     y: 50,
   },
   {
-    company: 'Futurembbs',
+    company: 'FutureMBBS',
     role: 'UI/UX Designer Intern',
     start: [2024, 3],
     end: [2024, 5],
@@ -34,6 +34,7 @@ const JOBS = [
   },
   {
     company: 'AV Technosys',
+    place: 'Jaipur',
     role: 'UI/UX Designer',
     start: [2024, 8],
     end: [2025, 5],
@@ -44,6 +45,7 @@ const JOBS = [
   },
   {
     company: 'Coreshield Technologies',
+    place: 'New Delhi',
     role: 'UI/UX Designer',
     start: [2025, 5],
     end: [2026, 5],
@@ -53,7 +55,7 @@ const JOBS = [
     y: 12,
   },
   {
-    company: 'Soft System Solutions',
+    company: 'Soft System Solution',
     place: 'Chandigarh',
     role: 'UI/UX Designer',
     start: [2026, 6],

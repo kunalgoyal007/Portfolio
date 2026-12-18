@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import styles from './Navbar.module.css'
 import { canvasBus, PEOPLE } from './Multiplayer'
 
-const RESUME = 'https://drive.google.com/file/d/1R5gW7l2pDrZCd3xUPj-3e41wVgF24YYc/view?usp=sharing'
+const RESUME = '/Kunal_Goyal_Resume.pdf'
 
 export default function Navbar() {
   const [mode, setMode] = useState(null)

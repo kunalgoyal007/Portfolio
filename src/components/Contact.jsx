@@ -14,7 +14,7 @@ const EMAIL = 'kgoyal0302@gmail.com'
 const LINKS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kunal-goyal-164594216/' },
   { label: 'Behance', href: 'https://www.behance.net/kunalgoyal5' },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/1R5gW7l2pDrZCd3xUPj-3e41wVgF24YYc/view?usp=sharing' },
+  { label: 'Resume', href: '/Kunal_Goyal_Resume.pdf' },
   { label: 'WhatsApp', href: 'https://wa.me/918005733551' },
 ]
 
