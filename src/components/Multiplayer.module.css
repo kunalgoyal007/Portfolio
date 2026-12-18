@@ -1,0 +1,304 @@
+/* ── Collaborator cursors ── */
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.layerAway {
+  opacity: 0;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.arrow {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.tag {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  display: inline-block;
+  max-width: 240px;
+  padding: 4px 9px;
+  border-radius: 4px 12px 12px 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.tagMsg {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Cursor chat ── */
+.chat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.chatBubble {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  transform-origin: top left;
+  padding: 8px 14px;
+  border-radius: 4px 18px 18px 18px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+  pointer-events: auto;
+}
+
+.chatBubble input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font: inherit;
+  min-width: 12ch;
+}
+
+.chatBubble input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Comment pins ── */
+.pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 65;
+}
+
+.pinWrap {
+  position: absolute;
+  transform: translate(0, -100%);
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  background: #3b82f6;
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transform-origin: bottom left;
+}
+
+.pinDraft {
+  cursor: default;
+}
+
+.pinCard,
+.composer {
+  position: absolute;
+  top: 0;
+  left: 44px;
+  width: 240px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e1e1e;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.pinCard b {
+  font-size: 12px;
+}
+
+.pinCard p {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pinDelete {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 999px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color: #1e1e1e;
+  background: transparent;
+}
+
+.composer button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── Mode banner ── */
+.banner {
+  position: fixed;
+  bottom: 24px;
+  max-width: calc(100vw - 32px);
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 14px 40px rgba(59, 130, 246, 0.4);
+}
+
+.banner button,
+.hint button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.banner kbd,
+.hint kbd {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── First-visit hint ── */
+.hint {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 380px;
+  padding: 12px 10px 12px 16px;
+  border-radius: 12px;
+  background: #2c2c2c;
+  border: 1px solid #3a3a3a;
+  color: #e8e8e8;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hint kbd {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.hint button {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  background: #3a3a3a;
+  font-size: 16px;
+}
+
+/* ── Global modes ── */
+:global(html.kg-commenting),
+:global(html.kg-commenting *) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M2 26V12A10 10 0 1 1 12 22H2z' fill='%233b82f6' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 2 26, crosshair !important;
+}
+
+:global(html.kg-commenting [data-canvas-ui]),
+:global(html.kg-commenting [data-canvas-ui] *) {
+  cursor: auto !important;
+}
+
+:global(html.kg-outline body *:not(svg *)) {
+  outline: 1px solid rgba(59, 130, 246, 0.45) !important;
+  outline-offset: -1px;
+}
+
+:global(html.kg-outline img),
+:global(html.kg-outline svg) {
+  opacity: 0.08 !important;
+}
+
+:global(html.kg-outline body *:hover) {
+  outline: 2px solid #3b82f6 !important;
+}
+
+:global(html.kg-outline [data-canvas-ui]),
+:global(html.kg-outline [data-canvas-ui] *) {
+  outline: none !important;
+}
+
+:global(html.kg-outline [data-canvas-ui] svg),
+:global(html.kg-outline [data-canvas-ui] img) {
+  opacity: 1 !important;
+}
+
+/* pins near the right edge open their card to the left */
+.flip .pinCard,
+.flip .composer {
+  left: auto;
+  right: 44px;
+}

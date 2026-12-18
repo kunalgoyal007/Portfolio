@@ -20,5 +20,6 @@ export const stagger = {
   },
 }
 
-// Shared viewport config so reveals trigger once, a little before fully in view.
-export const viewportOnce = { once: true, margin: '0px 0px -80px 0px' }
+// Shared viewport config so reveals trigger once, as soon as the block peeks in.
+// (A large negative margin left whole sections blank while scrolling quickly.)
+export const viewportOnce = { once: true, amount: 0, margin: '0px 0px -24px 0px' }

@@ -17,16 +17,114 @@
   pointer-events: all;
 }
 
+/* Figma-style toolbar: avatars, tools, Resume */
 .right {
   position: absolute;
   top: 32px;
   right: 100px;
   height: 54px;
-  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9px 0 12px;
+  border-radius: 12px;
+  background: #2c2c2c;
+  border: 1px solid #383838;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   pointer-events: all;
 }
 
+.avatars {
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #2c2c2c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.me {
+  background: #0d99ff;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: #444;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #e6e6e6;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon:hover {
+  background: #3a3a3a;
+}
+
+.icon:focus-visible,
+.resume:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.iconOn,
+.iconOn:hover {
+  background: #0d99ff;
+  color: #fff;
+}
+
+.resume {
+  margin-left: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #0d99ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.resume:hover {
+  background: #0b85dd;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ── tablet ── */
+@media (max-width: 1100px) {
+  .left { left: 48px; }
+  .right { right: 48px; }
+}
+
 @media (max-width: 768px) {
   .left {
     top: 20px;
@@ -38,6 +136,18 @@
     top: 20px;
     right: 20px;
     height: 40px;
+    padding: 0 5px 0 8px;
+    border-radius: 10px;
+  }
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .resume {
+    padding: 6px 10px;
+    font-size: 12px;
   }
 }
 
@@ -52,6 +162,12 @@
   .right {
     top: 16px;
     right: 14px;
-    height: 34px;
+    height: 36px;
+  }
+
+  /* keep the bar compact on phones */
+  .avatars,
+  .divider {
+    display: none;
   }
 }

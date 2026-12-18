@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .claude/
+
+# local launcher (machine-specific paths)
+Open Portfolio.cmd

@@ -2,101 +2,426 @@
   position: relative;
   z-index: 1;
   background: #161616;
-  padding: 0 80px 80px;
+  padding: 120px 100px 40px;
+  overflow: hidden;
+  border-top: 1px solid #262626;
 }
 
-.box {
-  border-radius: 16px;
+/* faint dot grid, like a design canvas */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  min-height: 500px;
-  gap: 28px;
+  gap: 60px;
 }
 
+.left {
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  color: #3b82f6;
+  margin-bottom: 18px;
+}
+
+/* ── Headline ── */
 .heading {
-  font-size: 72px;
+  font-size: clamp(48px, 6vw, 104px);
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   line-height: 1;
-  text-align: center;
+  cursor: default;
 }
 
-.links {
+.line {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.24em;
+}
+
+.letter {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  will-change: transform;
+}
+
+/* ── Email + links ── */
+.actions {
+  margin-top: 48px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 18px 36px;
 }
 
-.link {
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 20px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  background: #1d1d1d;
+  color: #e8e8e8;
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  border-color: #3b82f6;
+  background: #1a2233;
+  outline: none;
+}
+
+.copyState {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 78px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #2a2a2a;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #666;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: #a8a8a8;
+  overflow: hidden;
 }
 
-.link:hover {
+.copied {
+  color: #4ade80;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a8a8a8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  outline: none;
+}
+
+.link:hover,
+.link:focus-visible {
   color: #ffffff;
 }
 
-/* divider dots between links */
-.link + .link::before {
-  content: '|';
-  margin-right: 20px;
-  color: #333;
-  font-weight: 300;
+.linkLabel,
+.linkArrow {
+  position: relative;
+  z-index: 1;
+}
+
+.linkArrow {
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.link:hover .linkArrow,
+.link:focus-visible .linkArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.selection {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #3b82f6;
+  border-radius: 4px;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.hTL,
+.hTR,
+.hBL,
+.hBR {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1.5px solid #3b82f6;
+}
+.hTL { top: -4px; left: -4px; }
+.hTR { top: -4px; right: -4px; }
+.hBL { bottom: -4px; left: -4px; }
+.hBR { bottom: -4px; right: -4px; }
+
+/* ── Magnetic CTA ── */
+.right {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.magnetZone {
+  padding: 40px;
+  margin: -40px;
+}
+
+.hello {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.35);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hello:hover,
+.hello:focus-visible {
+  background: #2563eb;
+  box-shadow: 0 24px 80px rgba(59, 130, 246, 0.55);
+  outline: none;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 18s linear infinite;
+  pointer-events: none;
+}
+
+.hello:hover .ring {
+  animation-duration: 6s;
+}
+
+.ring text {
+  fill: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.helloLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.helloLabel svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hello:hover .helloLabel svg {
+  transform: rotate(45deg);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 18px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #F9B41B;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Giant name ── */
+.bigName {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 110px;
+  overflow: visible;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.nameOutline,
+.nameFill {
+  font-size: 150px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.nameOutline {
+  fill: transparent;
+  stroke: #4d4d4d;
+  stroke-width: 1.2px;
+}
+
+.nameFill {
+  fill: url(#nameFill);
+}
+
+/* ── Bottom bar ── */
+.bottom {
+  position: relative;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: #8f8f8f;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: ping 2s ease-out infinite;
+}
+
+@keyframes ping {
+  to { transform: scale(3); opacity: 0; }
+}
+
+.toTop {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: #a8a8a8;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.toTop span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toTop:hover,
+.toTop:focus-visible {
+  color: #fff;
+}
+
+.toTop:hover span {
+  transform: translateY(-4px);
 }
 
 /* ── Tablet ── */
 @media (max-width: 1100px) {
   .section {
-    padding: 0 48px 80px;
+    padding: 100px 48px 32px;
   }
-
-  .heading {
-    font-size: 52px;
+  .hello {
+    width: 180px;
+    height: 180px;
   }
-
-  .box {
-    min-height: 400px;
+  .helloLabel {
+    font-size: 19px;
   }
 }
 
 /* ── Mobile ── */
 @media (max-width: 768px) {
   .section {
-    padding: 0 24px 60px;
+    padding: 80px 24px 28px;
   }
-
-  .heading {
-    font-size: 36px;
-    padding: 0 24px;
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
   }
-
-  .box {
-    min-height: 320px;
-    gap: 20px;
-    border-radius: 12px;
+  .right {
+    align-self: center;
   }
-
-  .links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+  .actions {
+    margin-top: 32px;
   }
-
-  .link + .link::before {
-    display: none;
+  .copy {
+    font-size: 14px;
+  }
+  .bigName {
+    margin-top: 64px;
+    cursor: default;
+  }
+  /* no hover on touch: show the name softly filled */
+  .nameFill {
+    mask: none;
+    opacity: 0.35;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 
-@media (max-width: 480px) {
-  .heading {
-    font-size: 28px;
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .pulse::after {
+    animation: none;
+  }
+  .letter {
+    transition: none;
+  }
+  .nameFill {
+    opacity: 0.35;
   }
 }

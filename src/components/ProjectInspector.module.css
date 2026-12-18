@@ -1,0 +1,121 @@
+/* Quiet "now viewing" indicator - no card, just type and a tick row */
+.panel {
+  margin-top: 56px;
+  max-width: 420px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.num {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  overflow: hidden;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.num > span {
+  display: inline-block;
+}
+
+.total {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5e5e5e;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-bottom: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #d8d8d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.ticks {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.tick {
+  flex: 1;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+/* the visible bar is a thin line centred in a taller hit area */
+.tick::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: #2e2e2e;
+  transition: background 0.25s ease, height 0.25s ease, top 0.25s ease;
+}
+
+.tick:hover::before {
+  background: #555;
+}
+
+.tickPast::before {
+  background: #3a4a66;
+}
+
+.tickOn::before,
+.tickOn:hover::before {
+  top: 5px;
+  height: 4px;
+  background: #3b82f6;
+}
+
+.tick:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* cards stack under the heading on phones, so the indicator isn't needed */
+@media (max-width: 768px) {
+  .panel {
+    display: none;
+  }
+}

@@ -1,10 +1,10 @@
-/* ── Section wrapper — sits above sticky hero ── */
+/* ── Section wrapper - sits above sticky hero ── */
 .section {
   position: relative;
   z-index: 1;
   background: #161616;
   border-radius: 24px 24px 0 0;
-  /* overflow:hidden would break position:sticky on leftCol — use clip instead */
+  /* overflow:hidden would break position:sticky on leftCol - use clip instead */
   overflow-x: clip;
 }
 
@@ -50,11 +50,12 @@
 .content {
   display: flex;
   gap: 80px;
-  padding: 80px 80px 120px;
+  /* fluid: full width with 100px side margins */
+  padding: 96px 100px 140px;
   align-items: flex-start;
 }
 
-/* LEFT — flex:1 so it fills space; sticky stops when section ends */
+/* LEFT - flex:1 so it fills space; sticky stops when section ends */
 .leftCol {
   flex: 1;
   position: sticky;
@@ -64,7 +65,7 @@
 }
 
 .heading {
-  font-size: 52px;
+  font-size: clamp(52px, 4.4vw, 76px);
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.03em;
@@ -74,17 +75,107 @@
 }
 
 .description {
-  font-size: 15px;
+  font-size: 16px;
   font-style: italic;
   line-height: 1.75;
-  color: #666;
-  max-width: 300px;
+  color: #a3a3a3;
+  max-width: 420px;
 }
 
-/* RIGHT — card stack */
+/* ── Filter tabs (Figma-selection style) ── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 32px;
+  max-width: 520px;
+}
+
+.filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #a3a3a3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.filter:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+.filterActive {
+  color: #fff;
+  border-color: transparent;
+}
+
+.filterLabel,
+.filterCount {
+  position: relative;
+  z-index: 1;
+}
+
+.filterCount {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8a8a8a;
+  font-variant-numeric: tabular-nums;
+}
+
+.filterActive .filterCount {
+  color: #93b8f8;
+}
+
+/* blue selection box + corner handles, slides between tabs */
+.filterSelection {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid #3b82f6;
+  border-radius: 4px;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.handleTL,
+.handleTR,
+.handleBL,
+.handleBR {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1.5px solid #3b82f6;
+  border-radius: 1px;
+}
+
+.handleTL { top: -4px;    left: -4px;  }
+.handleTR { top: -4px;    right: -4px; }
+.handleBL { bottom: -4px; left: -4px;  }
+.handleBR { bottom: -4px; right: -4px; }
+
+.note {
+  margin-top: 28px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #8a8a8a;
+}
+
+/* RIGHT - card stack */
 .rightCol {
-  flex: 0 0 460px;
-  width: 460px;
+  flex: 0 0 50%;
+  width: 50%;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -144,12 +235,12 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #555;
+  color: #8f8f8f;
   margin-bottom: 7px;
 }
 
 .cardTitle {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   color: #d8d8d8;
   line-height: 1.4;

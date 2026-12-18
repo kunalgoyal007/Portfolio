@@ -2,116 +2,351 @@
   position: relative;
   z-index: 1;
   background: #161616;
-  padding: 0 80px 120px;
+  padding: 80px 100px 120px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
 }
 
-.inner {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 80px;
+/* ── Header ── */
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
 .heading {
-  font-size: 52px;
+  font-size: clamp(52px, 6vw, 96px);
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-bottom: 48px;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
+.scribble {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #F9B41B;
+  transform: rotate(-2deg);
 }
 
-.row {
+.scribble svg {
+  margin-top: -6px;
+  transform: scaleY(-1);
+}
+
+/* ── Board ── */
+.board {
+  position: relative;
+  height: 600px;
+  border-radius: 18px;
+  background-color: #1a1a1a;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid #262626;
+}
+
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.startNote {
+  position: absolute;
+  left: 2%;
+  top: 34%;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #6b6b6b;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Paper card ── */
+.card {
+  position: absolute;
+  width: 18%;
+  min-width: 220px;
+  padding: 26px 22px 18px;
+  border-radius: 3px;
+  color: #1c1c1c;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 14px 30px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* subtle paper grain */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 0.6px, transparent 0.6px);
+  background-size: 5px 5px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: rgba(222, 205, 170, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: rotate(-3deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+
+.cardTop {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 24px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.years {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: #2b2b2b;
+}
+
+.chapter {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.45);
 }
 
 .company {
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.01em;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #141414;
 }
 
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+.place {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
 }
 
 .role {
+  margin-top: 8px;
   font-size: 14px;
-  font-weight: 400;
-  color: #888;
+  color: rgba(0, 0, 0, 0.7);
 }
 
-.period {
-  font-size: 14px;
-  font-weight: 400;
-  color: #888;
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
 }
 
-/* ── Tablet ── */
+.dur {
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+/* rubber stamp on the current role */
+.stamp {
+  position: absolute;
+  right: -18px;
+  top: -22px;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 3px solid #d7263d;
+  box-shadow: inset 0 0 0 2px #f7d774, inset 0 0 0 4px #d7263d;
+  color: #d7263d;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(14deg);
+  background: rgba(247, 215, 116, 0.6);
+  animation: stampPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes stampPulse {
+  0%, 100% { transform: rotate(14deg) scale(1); }
+  50% { transform: rotate(10deg) scale(1.06); }
+}
+
+.cardNow {
+  box-shadow:
+    0 0 0 2px rgba(249, 180, 27, 0.5),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Board footer ── */
+.boardBar {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dragHint {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #6b6b6b;
+}
+
+.tidy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0d99ff;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 153, 255, 0.35);
+}
+
+.tidy:hover {
+  background: #0b85dd;
+}
+
+.tidy:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Tablet & mobile: a neat stack of taped cards ── */
 @media (max-width: 1100px) {
   .section {
-    padding: 0 48px 100px;
+    padding: 70px 48px 100px;
   }
 
-  .heading {
-    font-size: 40px;
+  .board {
+    height: auto;
+    padding: 48px 28px 32px;
   }
 
-  .company {
-    font-size: 16px;
+  .route,
+  .startNote {
+    display: none;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 32px;
+  }
+
+  /* newest first when the cards stack */
+  .cards li {
+    order: var(--o);
+  }
+
+  .card {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    min-width: 0;
+    cursor: default;
+    touch-action: auto;
   }
 }
 
-/* ── Mobile ── */
 @media (max-width: 768px) {
   .section {
-    padding: 0 24px 80px;
+    padding: 60px 24px 80px;
   }
 
-  .inner {
-    padding-top: 60px;
+  .scribble {
+    font-size: 22px;
   }
 
-  .heading {
-    font-size: 32px;
-    margin-bottom: 36px;
+  .board {
+    padding: 40px 18px 24px;
   }
 
-  .row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 20px 0;
+  .cards {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    gap: 40px;
   }
 
-  .meta {
-    gap: 16px;
+  /* alternate a little left / right, like pinned notes */
+  .cards li:nth-child(odd) {
+    transform: translateX(-10px);
   }
 
-  .company {
-    font-size: 15px;
+  .cards li:nth-child(even) {
+    transform: translateX(10px);
   }
 
-  .role,
-  .period {
-    font-size: 13px;
+  .stamp {
+    right: -8px;
+    width: 64px;
+    height: 64px;
+    font-size: 11px;
   }
 }
 
-@media (max-width: 480px) {
-  .meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
   }
+}
+
+/* the stamp sits where the chapter label would be */
+.cardNow .chapter {
+  visibility: hidden;
 }

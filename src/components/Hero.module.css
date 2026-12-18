@@ -12,14 +12,14 @@
   isolation: isolate;
 }
 
-/* ── LEFT — photo ── */
+/* ── LEFT - photo ── */
 .photoCol {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 60px 0 80px;
+  padding: 0 60px 0 100px;
 }
 
 .photo {
@@ -27,6 +27,109 @@
   max-width: 500px;
   height: auto;
   display: block;
+}
+
+/* ── Photo as a draggable Figma layer ── */
+.layerWrap {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.layer {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+}
+
+.layerDragging {
+  cursor: grabbing;
+}
+
+.layerBox {
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid #3b82f6;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.layer:hover .layerBox {
+  opacity: 0.7;
+}
+
+.layerDragging .layerBox {
+  opacity: 1;
+}
+
+.lhTL,
+.lhTR,
+.lhBL,
+.lhBR {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1.5px solid #3b82f6;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.lhTL { top: -5px; left: -5px; }
+.lhTR { top: -5px; right: -5px; }
+.lhBL { bottom: -5px; left: -5px; }
+.lhBR { bottom: -5px; right: -5px; }
+
+.layerDragging .lhTL,
+.layerDragging .lhTR,
+.layerDragging .lhBL,
+.layerDragging .lhBR {
+  opacity: 1;
+}
+
+.layerName {
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.layerXY {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+.layerDragging .layerXY {
+  opacity: 1;
+}
+
+.dragHint {
+  position: absolute;
+  right: -40px;
+  bottom: -8px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #F9B41B;
+  transform: rotate(-4deg);
+  pointer-events: none;
 }
 
 .name {
@@ -39,14 +142,14 @@
   text-align: center;
 }
 
-/* ── RIGHT — text ── */
+/* ── RIGHT - text ── */
 .textCol {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 0 80px 0 60px;
+  padding: 0 100px 0 60px;
 }
 
 .typingBox {
@@ -111,12 +214,18 @@
   white-space: nowrap;
 }
 
+.copy {
+  max-width: 100%;
+}
+
+/* width 0 + min-width 100% = exactly as wide as the headline above */
 .sub {
+  width: 0;
+  min-width: 100%;
   font-size: 17px;
   font-style: italic;
   line-height: 1.7;
-  color: #888;
-  max-width: 420px;
+  color: #a8a8a8;
 }
 
 /* ── tablet (1100px) ── */
@@ -135,7 +244,7 @@
   .headline { font-size: 66px; white-space: normal; }
 }
 
-/* ── tablet/mobile (768px) — stack vertically ── */
+/* ── tablet/mobile (768px) - stack vertically ── */
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
@@ -159,6 +268,9 @@
   .photo {
     max-width: 300px;
   }
+
+  .layerWrap { max-width: 300px; }
+  .dragHint { display: none; }
 
   .name { font-size: 48px; }
 
@@ -192,6 +304,7 @@
   }
 
   .photo    { max-width: 260px; }
+  .layerWrap { max-width: 260px; }
   .name     { font-size: 40px; }
 
   .typingBox {
