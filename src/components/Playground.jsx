@@ -65,7 +65,7 @@ export default function Playground() {
   }, [open])
 
   return (
-    <section className={styles.section} aria-labelledby="playground-heading">
+    <section className={styles.section} id="logos" aria-labelledby="playground-heading">
       <motion.div
         className={styles.head}
         variants={stagger}

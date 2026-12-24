@@ -168,7 +168,7 @@ export default function Experience() {
   }
 
   return (
-    <section className={styles.section} aria-labelledby="experience-heading">
+    <section className={styles.section} id="experience" aria-labelledby="experience-heading">
       <motion.div
         className={styles.head}
         variants={stagger}

@@ -4,6 +4,7 @@ import Playground from './components/Playground'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
 import Multiplayer from './components/Multiplayer'
+import Dock from './components/Dock'
 import styles from './App.module.css'
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
       <Experience />
       <Contact />
       <Multiplayer />
+      <Dock />
     </div>
   )
 }

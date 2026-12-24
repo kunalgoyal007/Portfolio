@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   background: #161616;
-  padding: 120px 100px 40px;
+  padding: 120px 100px 116px;
   overflow: hidden;
   border-top: 1px solid #262626;
 }
@@ -367,7 +367,7 @@
 /* ── Tablet ── */
 @media (max-width: 1100px) {
   .section {
-    padding: 100px 48px 32px;
+    padding: 100px 48px 112px;
   }
   .hello {
     width: 180px;
@@ -381,7 +381,7 @@
 /* ── Mobile ── */
 @media (max-width: 768px) {
   .section {
-    padding: 80px 24px 28px;
+    padding: 80px 24px 104px;
   }
   .top {
     flex-direction: column;

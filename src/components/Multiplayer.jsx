@@ -40,7 +40,7 @@ const SPOTS = [
   { sel: '[class*="layerWrap"]', say: ['wait, I can drag this?', 'nice photo', 'moving this layer'] },
   { sel: '[class*="photoCol"] p', say: ['love the handwriting', 'hi Kunal 👋'] },
   { sel: '[class*="textCol"] p', say: ['reading the intro', '40+ businesses 👀'] },
-  { sel: 'nav [data-canvas-ui]', say: ['grabbing the resume', 'opening comments'] },
+  { sel: '#home [data-canvas-ui]', say: ['grabbing the resume', 'saving this one'] },
 ]
 
 // The hero is sticky; once the next section covers half the screen we're "out".
@@ -410,7 +410,7 @@ function Hint({ show, onClose }) {
         >
           <span>
             This portfolio is a live file. Press <kbd>/</kbd> to chat, or click{' '}
-            <b>💬</b> up top to leave a comment.
+            <b>💬</b> in the dock to leave a comment.
           </span>
           <button type="button" onClick={onClose} aria-label="Dismiss tip">
             ×

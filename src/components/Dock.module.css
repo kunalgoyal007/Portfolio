@@ -1,0 +1,293 @@
+/* Canvas tool dock - fixed site navigation */
+.dock {
+  --h: 68px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 75;
+  display: flex;
+  height: var(--h);
+  border-radius: 16px;
+  background: #2f2f2f;
+  border: 1px solid #4a4a4a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+  animation: dockIn 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes dockIn {
+  from { opacity: 0; transform: translate(-50%, 110px); }
+}
+
+.dock a,
+.dock button {
+  color: #d6d6d6;
+  text-decoration: none;
+}
+
+.dock button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dock a:focus-visible,
+.dock button:focus-visible {
+  outline: 2px solid #6cb8ff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ── pointer / frame cells ── */
+.modes {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  width: 38px;
+}
+
+.modes button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.modes button:first-child { border-radius: 15px 0 0 0; }
+.modes button:last-child { border-radius: 0 0 0 15px; }
+.modes button:hover { background: #3d3d3d; }
+
+.modes .modeOn,
+.modes .modeOn:hover {
+  background: #0d99ff;
+  color: #fff;
+}
+
+/* ── groups ── */
+.group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+
+.group + .group { border-left: 1px solid #4a4a4a; }
+
+.tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+/* Art is cut off at the dock's bottom edge but free to rise above the top */
+.art {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-60px -12px 0);
+}
+
+.art svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, var(--rest));
+  transition: transform 0.4s var(--spring);
+}
+
+.tool:hover .art svg,
+.tool:focus-visible .art svg { transform: translate(-50%, var(--up)); }
+.on .art svg { transform: translate(-50%, var(--up)); }
+
+.pencil { width: 56px; --rest: 8px; --up: -14px; }
+.notes { width: 76px; --rest: 20px; --up: 4px; }
+.shapes { width: 60px; --rest: 10px; --up: 3px; }
+
+.nib { fill: #161616; transition: fill 0.25s ease; }
+.pencil:hover .nib,
+.pencil.on .nib { fill: #0d99ff; }
+
+.noteBack,
+.noteMid {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  transition: transform 0.4s var(--spring);
+}
+.noteBack { transform: rotate(-7deg); }
+.noteMid { transform: rotate(-3deg); }
+.notes:hover .noteBack { transform: rotate(-15deg); }
+.notes:hover .noteMid { transform: rotate(-8deg); }
+
+.s1, .s2, .s3, .s4 {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.45s var(--spring), fill 0.25s ease, stroke 0.25s ease;
+}
+.shapes:hover .s1 { transform: scale(1.12); }
+.shapes:hover .s2 { transform: rotate(18deg); }
+.shapes:hover .s3 { transform: rotate(-14deg); }
+.shapes:hover .s4 { transform: rotate(45deg) scale(1.1); }
+.shapes:hover .s1, .shapes.on .s1 { fill: #f24e1e; stroke: #ff9a7d; }
+.shapes:hover .s2, .shapes.on .s2 { fill: #0d99ff; stroke: #8fd0ff; }
+.shapes:hover .s3, .shapes.on .s3 { fill: #14ae5c; stroke: #7fe0ab; }
+.shapes:hover .s4, .shapes.on .s4 { fill: #ffc53d; stroke: #ffe3a0; }
+
+/* ── line icons ── */
+.icons { gap: 8px; }
+
+.dock .icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #5a5a5a;
+  border-radius: 7px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.3s var(--spring);
+}
+
+.dock .icon:hover {
+  background: #434343;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.dock .icon.on,
+.dock .icon.moreOn {
+  background: #0d99ff;
+  border-color: #0d99ff;
+  color: #fff;
+}
+
+.moreOn svg { transform: rotate(45deg); }
+.more svg { transition: transform 0.25s ease; }
+
+/* ── stickers ── */
+.stickers { width: 132px; }
+.stickers svg { overflow: visible; }
+
+.stRibbon, .stBadge, .stCard {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.45s var(--spring);
+}
+.stCard { transform: rotate(3deg); }
+.stickers:hover .stRibbon, .stickers.on .stRibbon { transform: translateY(-9px) rotate(-5deg); }
+.stickers:hover .stBadge, .stickers.on .stBadge { transform: rotate(24deg) scale(1.08); }
+.stickers:hover .stCard, .stickers.on .stCard { transform: translateY(-8px) rotate(9deg); }
+
+.stText {
+  font-size: 11px;
+  font-weight: 800;
+  fill: #1c1c1c;
+}
+
+.stHand {
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  font-weight: 700;
+  fill: #1c1c1c;
+}
+
+/* ── tooltips ── */
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.pencil .tip { bottom: calc(100% + 24px); }
+.icon .tip { bottom: calc(100% + 27px); }
+
+.dock a:hover > .tip,
+.dock button:hover > .tip,
+.dock a:focus-visible > .tip,
+.dock button:focus-visible > .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* the mode banner already says what this tool does */
+.dock button.on > .tip { visibility: hidden; }
+
+/* ── "+" menu ── */
+.more { position: relative; }
+
+.menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 170px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  background: #2c2c2c;
+  border: 1px solid #4a4a4a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  transform-origin: 85% 100%;
+}
+
+.menu a {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  background: #0d99ff;
+  color: #fff;
+}
+
+/* ── phones: sections, comment and contact only ── */
+@media (max-width: 860px) {
+  .group { padding: 0 14px; gap: 10px; }
+}
+
+@media (max-width: 720px) {
+  .dock { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .modes,
+  .more,
+  .dock .resume { display: none; }
+  .group { padding: 0 8px; gap: 2px; }
+  .icons { gap: 6px; }
+  .pencil { width: 46px; }
+  .notes { width: 64px; }
+  .shapes { width: 56px; }
+  .stickers { width: 82px; }
+  .stickers svg { width: 82px; height: auto; }
+}
+
+@media (max-width: 420px) {
+  .dock { zoom: 0.86; }
+}
+
+@media (max-width: 350px) {
+  .dock { zoom: 0.76; }
+}
+
+/* no hover on touch, so no stuck tooltips */
+@media (hover: none) {
+  .tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock { animation: none; }
+  .dock *,
+  .dock svg * { transition: none !important; }
+}

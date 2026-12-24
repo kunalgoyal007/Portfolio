@@ -89,7 +89,7 @@ export default function Hero() {
   }, [displayText, isDeleting, wordIndex])
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} id="home">
       <Navbar />
       {/* LEFT - photo */}
       <motion.div

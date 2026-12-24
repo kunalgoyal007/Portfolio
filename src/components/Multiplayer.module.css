@@ -185,7 +185,7 @@
 /* ── Mode banner ── */
 .banner {
   position: fixed;
-  bottom: 24px;
+  bottom: 128px;
   max-width: calc(100vw - 32px);
   left: 50%;
   z-index: 80;
@@ -230,7 +230,7 @@
 .hint {
   position: fixed;
   left: 24px;
-  bottom: 24px;
+  bottom: 112px;
   z-index: 80;
   display: flex;
   align-items: center;
