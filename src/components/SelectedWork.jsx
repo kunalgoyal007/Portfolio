@@ -76,17 +76,6 @@ const PROJECTS = [
     tag: 'Product Design',
     href: '/seletecdwork1.html',
   },
-  {
-    id: 4,
-    short: 'Enterprise Dashboard',
-    sub: 'Simplifying complex workflows for enterprise teams.',
-    tags: ['Dashboard', 'Enterprise', 'Workflows'],
-    group: 'product',
-    image: '/images/selectedimage4.jpg',
-    title: 'Enterprise Dashboard Redesign - Simplifying Complex Workflows',
-    tag: 'Enterprise UX',
-    href: '/selectedwork4.html',
-  },
 ]
 
 const FILTERS = [
