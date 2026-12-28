@@ -13,7 +13,7 @@ const PROJECTS = [
     tags: ['Mobile app', 'Pricing', 'Product'],
     group: 'product',
     image: '/work/cover-laundry-thumb.jpg',
-    aspect: '934 / 618',
+    aspect: '1774 / 887',
     title: 'Laundry Lift - Answering “How Much Will It Cost?” Before the First Pickup',
     tag: 'Product Design',
     href: '/case-laundry.html',

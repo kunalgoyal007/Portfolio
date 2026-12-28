@@ -10,74 +10,15 @@
 <meta property="og:title" content="Laundry Lift - How much will it cost?">
 <meta property="og:description" content="Putting an estimated price in front of customers before they book a laundry pickup.">
 <meta property="og:image" content="https://kunalgoyal.vercel.app/work/cover-laundry-thumb.jpg">
-<meta property="og:image:width" content="1868">
-<meta property="og:image:height" content="1236">
+<meta property="og:image:width" content="1774">
+<meta property="og:image:height" content="887">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/work/case.css">
-<style>
-:root { --accent: #7fb0ff; --paper: #e3effd; --ink: #14233b; --app: #2f62cf; }
-.hx-float { width: 132px; }
-.hx-float img { max-height: none; background: #fff; }
-
-/* phone screens: the white export background melts into the paper colour */
-.phone { background: var(--paper) !important; padding: 28px 12% !important; }
-.phone img { mix-blend-mode: multiply; }
-.phone.wide { padding: 36px 18% !important; }
-.hero-phones { display: flex; justify-content: center; gap: 6%; height: clamp(300px, 46vw, 640px); padding: 48px 6% 0; background: var(--paper); }
-.hero-phones img { width: min(38%, 340px); height: auto; align-self: flex-start; mix-blend-mode: multiply; }
-.hero-phones img + img { margin-top: 7%; }
-
-/* two routes to the same price */
-.routes { display: grid; gap: 28px; margin-top: 56px; }
-.route { padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.route-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-.route h3 { font-size: 20px; color: #fff; letter-spacing: -.01em; }
-.route-head span { font-family: var(--hand); font-size: 22px; color: var(--accent); }
-.route ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
-.route li { padding: 16px; border: 1px dashed #555; border-radius: 10px; font-size: 15px; color: var(--muted); }
-.route li.price { border: 0; background: var(--paper); color: var(--ink); font-weight: 700; rotate: -1.5deg; }
-.route p { font-size: 15px; color: var(--muted); max-width: 720px; }
-.route p b { color: var(--text); }
-
-/* numbered notes on the screens */
-.pinned { position: relative; }
-.pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; display: grid; place-items: center; background: #c2321f; color: #fff; font: 700 14px/1 var(--sans); box-shadow: 0 0 0 4px rgba(194,50,31,.22); }
-.shot { background: var(--paper); border-radius: 12px; padding: 32px 14%; }
-.shot img { width: 100%; height: auto; mix-blend-mode: multiply; }
-.findings { list-style: none; counter-reset: f; margin-top: 28px; display: grid; gap: 20px; }
-.findings li { counter-increment: f; position: relative; padding-left: 46px; font-size: 16px; color: var(--muted); }
-.findings li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #c2321f; color: #fff; font: 700 14px/1 var(--sans); }
-.findings b { display: block; color: var(--text); }
-
-/* new version of the estimate */
-.concept { background: #fff; color: var(--ink); border-radius: 20px; padding: 28px; max-width: 460px; width: 100%; margin: 0 auto; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
-.concept-tag { display: inline-block; font: 600 12px/1 var(--sans); color: var(--ink); background: #ffe28a; padding: 7px 10px; border-radius: 4px; rotate: -1.5deg; }
-.concept h3 { font-size: 24px; letter-spacing: -.02em; margin: 16px 0 4px; }
-.row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #dfe6f0; }
-.row b { display: block; font-size: 17px; }
-.row small { font-size: 14px; color: #52617a; }
-.step { display: flex; align-items: center; gap: 6px; }
-.step button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--app); background: #fff; color: var(--app); font-size: 22px; line-height: 1; cursor: pointer; }
-.step button:hover { background: var(--paper); }
-.step button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.step button[aria-disabled="true"] { opacity: .4; cursor: default; }
-.step span { min-width: 34px; text-align: center; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sum { margin: 18px 0 0; min-height: 52px; font-size: 15px; color: #52617a; font-variant-numeric: tabular-nums; }
-.total { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; }
-.total span:last-child { font-size: 30px; letter-spacing: -.02em; }
-.concept .fine { margin-top: 12px; font-size: 14px; line-height: 1.5; color: #52617a; }
-
-@media (max-width: 760px) {
-  .route { padding: 20px; }
-  .route ol { grid-template-columns: 1fr; gap: 8px; }
-  .shot { padding: 24px 12%; }
-  .concept { padding: 22px; }
-}
-</style>
+<link rel="stylesheet" href="/work/laundry/laundry.css">
 </head>
 <body>
 
@@ -89,90 +30,119 @@
   </div>
 </header>
 
-<main>
-  <section class="hero" data-floats="/work/laundry/01-login.webp|login,/work/laundry/04-ironing-prices.webp|ironing">
+<main class="ll">
+<svg class="defs" aria-hidden="true">
+  <symbol id="ll-shirt" viewBox="0 0 80 80"><path class="ll-cloth" d="M27 7c6 8 20 8 26 0l18 9 7 20-14 6-4-7c-1 13 0 26 2 38-15 3-30 3-44 0 2-12 3-25 2-38l-4 7-14-6 8-20z"/><path class="ll-cloth-line" d="M27 7c5 13 21 13 26 0M40 18c-1 18 1 36 0 56M48 32h8v9h-8z"/></symbol>
+  <symbol id="ll-pant" viewBox="0 0 80 80"><path class="ll-cloth" d="M20 7h40c3 22 5 44 7 67H48L40 33l-8 41H13c2-23 4-45 7-67z"/><path class="ll-cloth-line" d="M19 16h42M40 8v24"/></symbol>
+</svg>
+
+
+  <div class="hero">
     <div class="wrap">
       <p class="kicker reveal">Laundry Lift, a laundry pickup app</p>
       <h1 class="reveal">“How much will it <span class="select"><i></i>cost?”</span></h1>
       <p class="lede reveal">It was the question people kept asking. So the app answers it before they book a pickup, not after their clothes have gone.</p>
-
+    </div>
+    <div class="line-scroll">
+      <div class="line">
+        <svg class="rope" aria-hidden="true"><path d=""/></svg>
+        <button type="button" class="hang" data-x="0.1" style="--w:0.8" data-full="/work/laundry/01-login.webp" data-label="Log in with a phone number"><i class="peg"></i><img loading="lazy" src="/work/laundry/cut-login.webp" alt="Login screen asking for a mobile number" width="620" height="1360" draggable="false"></button>
+        <button type="button" class="hang" data-x="0.275" style="--w:0.8" data-full="/work/laundry/02-otp.webp" data-label="Confirm with a code"><i class="peg"></i><img loading="lazy" src="/work/laundry/cut-otp.webp" alt="Code verification panel over the login screen" width="620" height="1360" draggable="false"></button>
+        <button type="button" class="hang" data-x="0.45" style="--w:0.8" data-full="/work/laundry/03-sign-up.webp" data-label="Create an account"><i class="peg"></i><img loading="lazy" src="/work/laundry/cut-sign-up.webp" alt="Create new account form" width="620" height="1360" draggable="false"></button>
+        <button type="button" class="hang" data-x="0.655" style="--w:1" data-full="/work/laundry/04-ironing-prices.webp" data-label="Ironing, priced per item"><i class="peg"></i><img loading="lazy" src="/work/laundry/cut-ironing-prices.webp" alt="Ironing screen: shirts and pants at ₹15 per item, with an estimated price of ₹60 above the Schedule a pickup button" width="620" height="1360" draggable="false"></button>
+        <button type="button" class="hang" data-x="0.878" style="--w:1" data-full="/work/laundry/05-wash-fold-prices.webp" data-label="Wash &amp; fold, priced by weight"><i class="peg"></i><img loading="lazy" src="/work/laundry/cut-wash-fold-prices.webp" alt="Wash and fold screen: ₹60 per kg, with an estimated price of ₹60 above the Schedule a pickup button" width="620" height="1360" draggable="false"></button>
+      </div>
+    </div>
+    <div class="line-note"><span class="note for-mouse">give one a push, or click to see it up close</span><span class="note for-touch">swipe along the line, tap to see one up close</span></div>
+    <div class="wrap">
       <dl class="meta reveal">
         <div><dt>Product</dt><dd>Mobile app for booking a laundry pickup</dd></div>
         <div><dt>My role</dt><dd>Product designer in a team. I designed the whole UI and UX</dd></div>
         <div><dt>Research</dt><dd>Conversations with people in Jaipur</dd></div>
-        <div><dt>Status</dt><dd>Live on Google Play, 500+ downloads</dd></div>
+        <div><dt>Status</dt><dd><a href="https://play.google.com/store/apps/details?id=com.laundary.lift" target="_blank" rel="noopener">Live on Google Play</a>, 500+ downloads</dd></div>
       </dl>
+    </div>
+  </div>
 
-      <div class="hero-shot reveal">
-        <div class="hero-phones">
-          <img src="/work/laundry/04-ironing-prices.webp" alt="Ironing screen: shirts and pants at ₹15 per item, with an estimated price of ₹60 above the Schedule a pickup button" width="853" height="1844">
-          <img src="/work/laundry/05-wash-fold-prices.webp" alt="Wash and fold screen: ₹60 per kg, with an estimated price of ₹60 above the Schedule a pickup button" width="852" height="1846">
+  <div class="block">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal"><h2>I started by asking people close to home.</h2></div>
+        <div class="reveal">
+          <p class="body">I'm from Rajasthan, so I talked to people in Jaipur about getting their laundry done. One question kept coming back: what will this cost me?</p>
+          <p class="body">These were conversations, not a formal study. But they made it clear what the app had to answer first. The answer wasn't simple, because the app charges in two different ways.</p>
+        </div>
+      </div>
+      <div class="ask play">
+        <div>
+          <svg viewBox="0 -24 420 260" role="img" aria-label="Four shirts on a line, numbered one to four">
+            <path d="M0 62 Q210 92 420 62" fill="none" stroke="#d9cbb0" stroke-width="3"/>
+            <g class="count"><use href="#ll-shirt" x="12" y="70" width="80" height="80" style="--c:#e3effd"/><rect x="48" y="62" width="9" height="22" rx="2" fill="#e0b076"/><text x="52" y="182" text-anchor="middle" font-size="32" fill="#7fb0ff">1</text></g><g class="count"><use href="#ll-shirt" x="116" y="76" width="80" height="80" style="--c:#7fb0ff"/><rect x="152" y="68" width="9" height="22" rx="2" fill="#e0b076"/><text x="156" y="188" text-anchor="middle" font-size="32" fill="#7fb0ff">2</text></g><g class="count"><use href="#ll-shirt" x="220" y="76" width="80" height="80" style="--c:#ffe28a"/><rect x="256" y="68" width="9" height="22" rx="2" fill="#e0b076"/><text x="260" y="188" text-anchor="middle" font-size="32" fill="#7fb0ff">3</text></g><g class="count"><use href="#ll-shirt" x="324" y="70" width="80" height="80" style="--c:#e3effd"/><rect x="360" y="62" width="9" height="22" rx="2" fill="#e0b076"/><text x="364" y="182" text-anchor="middle" font-size="32" fill="#7fb0ff">4</text></g>
+          </svg>
+          <h3>Ironing is priced per item</h3>
+          <p>You can count shirts, so the price is easy to work out.</p>
+        </div>
+        <div class="scale">
+          <svg viewBox="0 0 420 260" role="img" aria-label="A bag of laundry on a hanging scale, its weight unknown">
+            <path d="M210 0v28" stroke="#d9cbb0" stroke-width="3"/>
+            <circle cx="210" cy="78" r="50" fill="#e3effd" stroke="#14233b" stroke-width="3"/>
+            <path d="M210 36v9M252 78h-9M168 78h9M240 48l-6 6M180 48l6 6M240 108l-6-6M180 108l6-6" stroke="#14233b" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="needle" d="M210 86V46" stroke="#e5482f" stroke-width="4" stroke-linecap="round"/><circle cx="210" cy="78" r="5" fill="#14233b"/>
+            <path d="M210 128v14" stroke="#d9cbb0" stroke-width="3"/>
+            <path d="M198 146c-34 14-62 46-60 78 1 24 28 32 72 32s72-7 73-32c1-33-27-64-61-78 8-5 14-9 19-7-14-9-46-9-62 0 7-1 13 3 19 7z" fill="#7fb0ff" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M198 147c8 4 17 4 25 0M176 176c-9 11-14 24-14 38M246 178c7 10 11 21 12 33" fill="none" stroke="#14233b" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="211" y="222" text-anchor="middle" font-size="46" font-weight="700" fill="#14233b">? kg</text>
+          </svg>
+          <h3>Wash &amp; fold is priced by weight</h3>
+          <p>Most people don't know what their laundry weighs.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="block">
-    <div class="wrap split">
-      <div class="stick reveal">
-        <h2>I started by asking people close to home.</h2>
-      </div>
-      <div class="reveal">
-        <p class="body">I'm from Rajasthan, so I talked to people in Jaipur about getting their laundry done. One question kept coming back: what will this cost me?</p>
-        <p class="body">These were conversations, not a formal study. But they made it clear what the app had to answer first.</p>
-        <p class="body">The answer wasn't simple, because the app charges in two different ways:</p>
-        <ul class="points">
-          <li><b>Ironing is priced per item.</b> <span>You can count shirts, so the price is easy to work out.</span></li>
-          <li><b>Wash &amp; fold is priced by weight.</b> <span>Most people don't know what their laundry weighs.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
+  <div class="block">
     <div class="wrap">
       <div class="reveal">
         <h2>When should people see the price?</h2>
-        <p class="body">This was the hardest decision. We looked at two options, and each one gave something up.</p>
+        <p class="body">This was the hardest decision. We looked at two options, and each one gave something up. Follow the shirt, and watch when its tag gets a price.</p>
       </div>
-      <div class="routes">
-        <div class="route reveal">
-          <div class="route-head"><h3>Price after pickup</h3><span>we didn't choose this</span></div>
-          <ol><li>Book a pickup</li><li>Hand over the clothes</li><li>Items counted or weighed</li><li class="price">See the price</li></ol>
-          <p><b>The price is exact.</b> But people hand over their clothes with their main question still open.</p>
+      <div class="tracks">
+        <div>
+          <div class="track-head"><h3>Price after pickup</h3><span>we didn't choose this</span></div>
+          <div class="track" data-price="3" data-label="₹60"><ol><li>Book a pickup</li><li>Hand over the clothes</li><li>Items counted or weighed</li><li class="price">See the price</li></ol><div class="runner" aria-hidden="true"><div><i class="peg"></i><svg viewBox="0 0 80 80"><use href="#ll-shirt"/></svg><span class="tag">₹ ?</span></div></div></div>
+          <p class="verdict"><b>The price is exact.</b> But people hand over their clothes with their main question still open.</p>
         </div>
-        <div class="route reveal">
-          <div class="route-head"><h3>Estimate before pickup</h3><span>we chose this</span></div>
-          <ol><li>Choose a service</li><li>Add items or weight</li><li class="price">See an estimated price</li><li>Schedule a pickup</li></ol>
-          <p><b>People know roughly what they'll pay before they commit.</b> But an estimate can be wrong, especially when it depends on weight.</p>
+        <div>
+          <div class="track-head"><h3>Estimate before pickup</h3><span>we chose this</span></div>
+          <div class="track" data-price="2" data-label="about ₹60"><ol><li>Choose a service</li><li>Add items or weight</li><li class="price">See an estimated price</li><li>Schedule a pickup</li></ol><div class="runner" aria-hidden="true"><div><i class="peg"></i><svg viewBox="0 0 80 80"><use href="#ll-shirt"/></svg><span class="tag">₹ ?</span></div></div></div>
+          <p class="verdict"><b>People know roughly what they'll pay before they commit.</b> But an estimate can be wrong, especially when it depends on weight.</p>
         </div>
+      </div>
+      <button type="button" class="btn" data-replay>Play it again</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap same">
+      <div>
+        <div class="reveal">
+          <h2>Two ways to charge, one place to look.</h2>
+          <p class="body">Switch between the services. The list changes, but the estimated price stays right above “Schedule a pickup”.</p>
+        </div>
+        <div class="pick" role="group" aria-label="Choose a service"><button type="button" class="btn" data-pick="iron" aria-pressed="true">Ironing, per item</button><button type="button" class="btn" data-pick="wash" aria-pressed="false">Wash &amp; fold, by weight</button></div>
+      </div>
+      <div class="stackp">
+        <img loading="lazy" src="/work/laundry/cut-ironing-prices.webp" alt="Ironing price list with the estimated price at the bottom" width="620" height="1360">
+        <img loading="lazy" src="/work/laundry/cut-wash-fold-prices.webp" alt="Wash and fold price list with the estimated price in the same place" width="620" height="1360">
+        <div class="fixed-sel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="stay" aria-hidden="true">this part never moves</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="block">
-    <div class="wrap">
-      <div class="reveal">
-        <h2>Two ways to charge, one place to look.</h2>
-        <p class="body">Both services end the same way. The estimated price stays at the bottom of the screen, right above “Schedule a pickup”.</p>
-      </div>
-      <div class="grid-2 mt reveal">
-        <div><button class="frame phone wide" data-full="/work/laundry/04-ironing-prices.webp" data-label="Ironing, priced per item"><img src="/work/laundry/04-ironing-prices.webp" alt="Ironing price list with estimated price" width="853" height="1844" loading="lazy"></button><p class="cap">Ironing, priced per item</p></div>
-        <div><button class="frame phone wide" data-full="/work/laundry/05-wash-fold-prices.webp" data-label="Wash &amp; fold, priced by weight"><img src="/work/laundry/05-wash-fold-prices.webp" alt="Wash and fold price list with estimated price" width="852" height="1846" loading="lazy"></button><p class="cap">Wash &amp; fold, priced by weight</p></div>
-      </div>
-      <div class="grid-3 mt reveal">
-        <div><button class="frame phone" data-full="/work/laundry/01-login.webp" data-label="Log in with a phone number"><img src="/work/laundry/01-login.webp" alt="Login screen asking for a mobile number" width="853" height="1844" loading="lazy"></button><p class="cap">Log in with a phone number</p></div>
-        <div><button class="frame phone" data-full="/work/laundry/02-otp.webp" data-label="Confirm with a code"><img src="/work/laundry/02-otp.webp" alt="Code verification panel over the login screen" width="853" height="1844" loading="lazy"></button><p class="cap">Confirm with a code</p></div>
-        <div><button class="frame phone" data-full="/work/laundry/03-sign-up.webp" data-label="Create an account"><img src="/work/laundry/03-sign-up.webp" alt="Create new account form" width="853" height="1844" loading="lazy"></button><p class="cap">Create an account</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
+  <div class="block">
     <div class="wrap split">
-      <div class="stick reveal">
-        <h2>It shipped. Here's what I can and can't say.</h2>
-      </div>
+      <div class="reveal"><h2>It shipped. Here's what I can and can't say.</h2></div>
       <div class="reveal">
         <p class="body">Laundry Lift is live on Google Play with 500+ downloads and a 5.0 rating from 15 reviews (December 2026). That's a good early sign from a small group.</p>
         <p class="body">It doesn't prove that showing the estimate led to more bookings. I don't have order data, so I won't claim it. To find out, I'd measure:</p>
@@ -183,29 +153,29 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="block">
+  <div class="block">
     <div class="wrap">
       <div class="reveal">
         <h2>Looking again, the estimate needs explaining.</h2>
-        <p class="body">The price is easy to find in these screens. How it was worked out is not.</p>
+        <p class="body">The price is easy to find in these screens. How it was worked out is not. So I took a marker to my own work.</p>
       </div>
-      <div class="split flip mt">
-        <div class="grid-2 reveal">
-          <div class="shot"><div class="pinned"><img src="/work/laundry/04-ironing-prices.webp" alt="Ironing screen with note 1 between the minus and plus buttons" width="853" height="1844" loading="lazy"><span class="pin" style="left:75.5%;top:61.3%" aria-hidden="true">1</span></div></div>
-          <div class="shot"><div class="pinned"><img src="/work/laundry/05-wash-fold-prices.webp" alt="Wash and fold screen with notes 2 and 3 beside the prices" width="852" height="1846" loading="lazy"><span class="pin" style="left:62%;top:57%" aria-hidden="true">2</span><span class="pin" style="left:62%;top:70.6%" aria-hidden="true">3</span></div></div>
+      <div class="marks play">
+        <div class="pair">
+          <div class="marked"><img loading="lazy" src="/work/laundry/cut-ironing-prices.webp" alt="Ironing screen with the gap between the minus and plus buttons circled" width="620" height="1360"><svg viewBox="0 0 620 1360" aria-hidden="true"><path data-mark="1" pathLength="1" d="M510 782C430 774 372 800 374 842C378 886 440 894 490 890C552 884 586 862 578 826C572 792 510 776 450 786"/><text x="326" y="858">1</text></svg></div>
+          <div class="marked"><img loading="lazy" src="/work/laundry/cut-wash-fold-prices.webp" alt="Wash and fold screen with two confusing price labels circled" width="620" height="1360"><svg viewBox="0 0 620 1360" aria-hidden="true"><path data-mark="2" style="--dl:.9s" pathLength="1" d="M300 640C120 620 15 660 18 725C22 800 130 812 235 808C370 803 450 770 440 712C432 655 330 632 210 640"/><path data-mark="3" style="--dl:1.5s" pathLength="1" d="M310 822C120 802 15 842 18 908C22 985 130 998 240 994C385 988 462 955 452 895C444 838 335 814 215 822"/><text x="452" y="808">2</text><text x="462" y="996">3</text></svg></div>
         </div>
-        <ol class="findings reveal" style="margin-top:0">
+        <ol class="findings">
           <li><b>The quantity is missing.</b> You can add shirts, but you can't see how many you've added.</li>
           <li><b>“Up to 3 Kg” can be read two ways.</b> Is ₹60 the price for all 3 kg, or for each one?</li>
           <li><b>The label and the price disagree.</b> It says “per Piece”, then charges per kg.</li>
         </ol>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="block">
+  <div class="block">
     <div class="wrap split">
       <div class="reveal">
         <h2>What I would change today.</h2>
@@ -216,21 +186,23 @@
           <li><b>For wash &amp; fold,</b> <span>help people guess the weight from everyday items, and use one unit throughout.</span></li>
         </ul>
       </div>
-      <div class="reveal">
-        <div class="concept" id="concept">
+      <div class="try">
+        <div class="mini" aria-hidden="true"></div>
+        <div class="concept" data-concept>
           <span class="concept-tag">New version, concept only</span>
           <h3>Ironing</h3>
           <div class="row" data-one="shirt" data-many="shirts"><div><b>Shirt</b><small>₹15 per item</small></div><div class="step"><button type="button" data-d="-1" aria-label="Remove one shirt">−</button><span>3</span><button type="button" data-d="1" aria-label="Add one shirt">+</button></div></div>
           <div class="row" data-one="pant" data-many="pants"><div><b>Pant</b><small>₹15 per item</small></div><div class="step"><button type="button" data-d="-1" aria-label="Remove one pant">−</button><span>1</span><button type="button" data-d="1" aria-label="Add one pant">+</button></div></div>
-          <div aria-live="polite" aria-atomic="true">
-            <p class="sum">3 shirts × ₹15 = ₹45<br>1 pant × ₹15 = ₹15</p>
-            <p class="total"><span>Estimated price</span><span class="amount">₹60</span></p>
-          </div>
+          <p class="sum">3 shirts × ₹15 = ₹45<br>1 pant × ₹15 = ₹15</p>
+          <p class="total"><span>Estimated price</span><span class="amount">₹60</span></p>
+          <p class="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
           <p class="fine">We'll count your items after pickup. If the price goes up, we'll ask you first.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+
+<dialog class="zoom" aria-label="App screen, enlarged"><button type="button">Close</button><img alt=""><p></p></dialog>
 </main>
 
 <footer class="next">
@@ -239,36 +211,11 @@
   <a class="home" href="/#work">or back to all work</a>
 </footer>
 
-<script>
-(function () {
-  var box = document.getElementById('concept'), PRICE = 15, MAX = 20;
-  var rows = Array.prototype.slice.call(box.querySelectorAll('.row'));
-  var qty = function (r) { return Number(r.querySelector('.step span').textContent); };
-  function draw() {
-    var total = 0, lines = [];
-    rows.forEach(function (r) {
-      var n = qty(r), b = r.querySelectorAll('button');
-      b[0].setAttribute('aria-disabled', n === 0);
-      b[1].setAttribute('aria-disabled', n === MAX);
-      if (!n) return;
-      total += n * PRICE;
-      lines.push(n + ' ' + (n === 1 ? r.dataset.one : r.dataset.many) + ' × ₹' + PRICE + ' = ₹' + n * PRICE);
-    });
-    box.querySelector('.sum').innerHTML = lines.join('<br>') || 'Add an item to see your estimate.';
-    box.querySelector('.amount').textContent = '₹' + total;
-  }
-  box.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-d]');
-    if (!b) return;
-    var r = b.closest('.row');
-    r.querySelector('.step span').textContent = Math.min(MAX, Math.max(0, qty(r) + Number(b.dataset.d)));
-    draw();
-  });
-  draw();
-})();
-</script>
-<script src="/work/case.js"></script>
 <script src="/work/case-hero.js"></script>
+<script type="module">
+import start from '/work/laundry/motion.js'
+start(document.querySelector('.ll'))
+</script>
 <script src="/work/page-motion.js" defer></script>
 </body>
 </html>
