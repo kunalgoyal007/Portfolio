@@ -7,6 +7,18 @@ import ProjectInspector from './ProjectInspector'
 // `group` drives the filter tabs. Order here is the order shown under "All".
 const PROJECTS = [
   {
+    id: 'laundry',
+    short: 'Laundry Lift',
+    sub: 'Showing the price before the pickup.',
+    tags: ['Mobile app', 'Pricing', 'Product'],
+    group: 'product',
+    image: '/work/cover-laundry-thumb.jpg',
+    aspect: '934 / 618',
+    title: 'Laundry Lift - Answering “How Much Will It Cost?” Before the First Pickup',
+    tag: 'Product Design',
+    href: '/case-laundry.html',
+  },
+  {
     id: 'deens',
     short: "Deen's Hot Chicken",
     sub: 'A street-food brand built from a blank page.',
